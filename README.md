@@ -13,7 +13,7 @@ export default async (context: CompanyContext): Promise<Resp> => {
 ## CDN URL
 
 ```
-https://cdn.jsdelivr.net/gh/muhammad-shaeel/salla-types-corrected@main/types-corrected.d.ts
+https://cdn.jsdelivr.net/gh/muhammad-shaeel/salla-types-corrected@main/salla-functions-sdk.d.ts
 ```
 
 ## Changes
