@@ -181,7 +181,9 @@ interface ErrorResponse {
   };
 }
 
-type Resp<T = any> = SuccessResponse<T> | ErrorResponse;
+// Create a type that explicitly rejects null, undefined, and void
+// The & object ensures only object types can be assigned
+type Resp<T = any> = (SuccessResponse<T> | ErrorResponse) & object;
 
 declare class SuccessBuilder<T = any> {
   private _data?: T;
@@ -192,10 +194,10 @@ declare class SuccessBuilder<T = any> {
   get data(): T | undefined;
   get status(): number;
   get message(): string;
-  setData(data: T): SuccessResponse<T>;
-  setStatus(status: number): SuccessResponse<T>;
-  setMessage(message: string): SuccessResponse<T>;
-  toJSON(): SuccessResponse<T>;
+  setData(data: T): SuccessResponse<T> & object;
+  setStatus(status: number): SuccessResponse<T> & object;
+  setMessage(message: string): SuccessResponse<T> & object;
+  toJSON(): SuccessResponse<T> & object;
 }
 
 declare class ErrorBuilder {
@@ -216,10 +218,10 @@ declare class ErrorBuilder {
         fields?: Record<string, string[]>;
       }
     | undefined;
-  setStatus(status: number): ErrorResponse;
-  setMessage(message: string, fields?: Record<string, string[]>): ErrorResponse;
-  setFields(message: string, fields: Record<string, string[]>): ErrorResponse;
-  toJSON(): ErrorResponse;
+  setStatus(status: number): ErrorResponse & object;
+  setMessage(message: string, fields?: Record<string, string[]>): ErrorResponse & object;
+  setFields(message: string, fields: Record<string, string[]>): ErrorResponse & object;
+  toJSON(): ErrorResponse & object;
 }
 
 declare namespace RespFactory {
